@@ -1,0 +1,23 @@
+{
+  "name": "blog-platform",
+  "version": "1.0.0",
+  "description": "InkFlow — Full-stack Blog Platform with user authentication, post CRUD, interactive comments, RESTful APIs, and SQLite persistence.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "keywords": [
+    "blog",
+    "express",
+    "sqlite",
+    "rest-api",
+    "comments",
+    "fullstack"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
