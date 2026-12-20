@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InkFlow — Blog Platform &amp; Discussions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="nav-left">
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#feed" class="brand" id="brandHomeLink">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <span>InkFlow</span>
+        </a>
+
+        <nav class="nav-links desktop-only" aria-label="Blog navigation">
+          <button type="button" class="nav-tab active" data-nav="all">Explore</button>
+          <button type="button" class="nav-tab hidden" id="navMyPostsBtn" data-nav="mine">My Posts</button>
+        </nav>
+      </div>
+
+      <div class="nav-search desktop-only">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search articles, topics, tags..." aria-label="Search posts" />
+      </div>
+
+      <div class="nav-right">
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle theme" title="Switch theme">
+          <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="writePostBtn" class="btn btn-primary btn-sm" aria-label="Write new post">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Write Post</span>
+        </button>
+
+        <div id="guestActions">
+          <button type="button" id="openAuthBtn" class="btn btn-outline btn-sm">Sign In</button>
+        </div>
+
+        <div id="userActions" class="user-actions hidden">
+          <div class="user-pill">
+            <span class="avatar" id="userAvatar">U</span>
+            <span class="user-name desktop-only" id="userNameDisplay">User</span>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm desktop-only">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <input type="search" id="mobileSearchInput" placeholder="Search articles..." aria-label="Search posts on mobile" />
+      <div class="mobile-nav-list">
+        <button type="button" class="nav-tab active" data-nav="all">Explore All Posts</button>
+        <button type="button" class="nav-tab hidden" id="mobileMyPostsBtn" data-nav="mine">My Posts</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: BLOG FEED ==================== -->
+    <section id="feedView">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="hero-tag">Full-Stack Editorial Platform</span>
+            <h1>Stories, tutorials, and engineering notes from builders.</h1>
+            <p>Publish articles, manage drafts, and spark thoughtful discussions with an interactive comment section.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-pill">
+              <strong id="feedPostCount">0</strong>
+              <span>Published Articles</span>
+            </div>
+            <div class="hero-stat-pill">
+              <strong>REST + SQLite</strong>
+              <span>Persistent Storage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="categoryPills" class="category-pills" role="group" aria-label="Filter by category"></div>
+          <span id="feedScopeLabel" class="scope-label">Showing all published posts</span>
+        </div>
+
+        <div id="postsGrid" class="posts-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARTICLE READER & COMMENTS ==================== -->
+    <section id="articleView" class="hidden">
+      <div class="container article-container">
+        <div class="article-topbar">
+          <button type="button" id="backToFeedBtn" class="btn btn-outline btn-sm">
+            &larr; Back to Articles
+          </button>
+          <div id="articleOwnerActions" class="article-owner-actions hidden">
+            <button type="button" id="editArticleBtn" class="btn btn-outline btn-sm">Edit Post</button>
+            <button type="button" id="deleteArticleBtn" class="btn btn-danger btn-sm">Delete Post</button>
+          </div>
+        </div>
+
+        <article id="articleBodyCard" class="article-card"></article>
+
+        <!-- Comments Section -->
+        <section class="comments-card" aria-label="Comments section">
+          <div class="comments-head">
+            <h2>Discussion (<span id="commentsCount">0</span>)</h2>
+          </div>
+
+          <div id="commentComposerWrap" class="comment-composer-wrap"></div>
+          <div id="commentsList" class="comments-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Welcome to InkFlow</h2>
+        <button type="button" class="icon-btn" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div id="authError" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+          <div class="demo-divider"><span>Quick Demo Accounts</span></div>
+          <div class="demo-grid">
+            <button type="button" id="demoAuthorBtn" class="btn btn-outline btn-sm">Demo Author</button>
+            <button type="button" id="demoReaderBtn" class="btn btn-outline btn-sm">Demo Reader</button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Jane Doe" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="jane@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+          </div>
+          <div class="form-group">
+            <label for="regBio">Short Bio <span class="hint">(optional)</span></label>
+            <input type="text" id="regBio" placeholder="Full-stack developer & writer" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POST EDITOR MODAL ==================== -->
+  <div id="postModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="modal-backdrop" data-close-modal="postModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="postModalTitle">Write New Blog Post</h2>
+        <button type="button" class="icon-btn" data-close-modal="postModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="postForm" class="modal-body" novalidate>
+        <input type="hidden" id="postIdInput" />
+        <div id="postFormError" class="alert alert-error hidden"></div>
+
+        <div class="form-group">
+          <label for="postTitleInput">Title <span class="req">*</span></label>
+          <input type="text" id="postTitleInput" placeholder="Write a compelling headline..." required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="postCategoryInput">Category</label>
+            <select id="postCategoryInput">
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Tutorials">Tutorials</option>
+              <option value="Career">Career</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postTagsInput">Tags <span class="hint">(comma-separated)</span></label>
+            <input type="text" id="postTagsInput" placeholder="Node.js, REST API, SQLite" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="postExcerptInput">Short Summary <span class="hint">(optional — auto-generated if left blank)</span></label>
+          <input type="text" id="postExcerptInput" placeholder="One-sentence summary shown on the feed card..." />
+        </div>
+
+        <div class="form-group">
+          <label for="postContentInput">Article Content <span class="req">*</span></label>
+          <textarea id="postContentInput" rows="8" placeholder="Share your thoughts, code snippets, or story..." required></textarea>
+        </div>
+
+        <div class="publish-toggle-row">
+          <label class="checkbox-inline" for="postPublishedInput">
+            <input type="checkbox" id="postPublishedInput" checked />
+            <span>Publish immediately (uncheck to save as private draft)</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="postModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePostBtn">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE POST CONFIRMATION MODAL ==================== -->
+  <div id="deletePostModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="deletePostModalTitle">
+    <div class="modal-backdrop" data-close-modal="deletePostModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="deletePostModalTitle">Delete Blog Post</h2>
+        <button type="button" class="icon-btn" data-close-modal="deletePostModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Are you sure you want to permanently delete <strong id="deletePostTitleText"></strong> and all of its comments?</p>
+      </div>
+      <div class="modal-footer" style="padding:14px 20px;margin-top:0">
+        <button type="button" class="btn btn-outline" data-close-modal="deletePostModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeletePostBtn">Delete Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
